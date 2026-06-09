@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SKILL 解读动画</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="cursor-light" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI Agent Learning</p>
+          <h1>SKILL 解读动画</h1>
+        </div>
+        <nav class="stepper" aria-label="动画步骤">
+          <button class="step-dot is-active" type="button" data-go="0" aria-label="第 1 步"></button>
+          <button class="step-dot" type="button" data-go="1" aria-label="第 2 步"></button>
+          <button class="step-dot" type="button" data-go="2" aria-label="第 3 步"></button>
+          <button class="step-dot" type="button" data-go="3" aria-label="第 4 步"></button>
+          <button class="step-dot" type="button" data-go="4" aria-label="第 5 步"></button>
+          <button class="step-dot" type="button" data-go="5" aria-label="第 6 步"></button>
+          <button class="step-dot" type="button" data-go="6" aria-label="第 7 步"></button>
+        </nav>
+        <div class="controls">
+          <button class="icon-btn" type="button" id="prevStep" aria-label="上一步" title="上一步">‹</button>
+          <button class="play-btn" type="button" id="togglePlay">暂停</button>
+          <button class="icon-btn" type="button" id="nextStep" aria-label="下一步" title="下一步">›</button>
+        </div>
+      </header>
+
+      <main class="stage-wrap">
+        <section class="scene is-active" data-scene="0" aria-label="选择技能">
+          <div class="scene-inner scene-one">
+            <div class="solo-chef reveal delay-1">
+              <img class="chef-svg is-large" src="./assets/chef.svg" alt="厨师" />
+            </div>
+            <div class="skill-choice-row">
+              <button class="skill-card reveal delay-2" type="button">
+                <span>技能 1</span>
+                <strong>炒菜</strong>
+              </button>
+              <button class="skill-card reveal delay-3" type="button">
+                <span>技能 2</span>
+                <strong>备菜</strong>
+              </button>
+              <button class="skill-card reveal delay-4" type="button">
+                <span>技能 3</span>
+                <strong>摆盘</strong>
+              </button>
+            </div>
+          </div>
+          <p class="caption">先把“会做什么”说清楚：一个 Skill 就像厨师掌握的一项具体能力。</p>
+        </section>
+
+        <section class="scene" data-scene="1" aria-label="拆解炒菜技能">
+          <div class="scene-inner scene-two">
+            <div class="mini-hero reveal delay-1">
+              <img class="chef-svg" src="./assets/chef.svg" alt="厨师" />
+              <div class="skill-title">
+                <span>技能 1</span>
+                <strong>炒菜</strong>
+              </div>
+            </div>
+            <div class="ingredient-grid">
+              <article class="module reveal delay-2" data-link="flow" tabindex="0">
+                <h2>流程</h2>
+                <p>- 炒菜顺序</p>
+              </article>
+              <article class="module reveal delay-3" data-link="recipe" tabindex="0">
+                <h2>配方</h2>
+                <p>- 油温多高</p>
+                <p>- 盐放多少</p>
+              </article>
+              <article class="module reveal delay-4" data-link="tools" tabindex="0">
+                <h2>工具</h2>
+                <p>- 煤气灶</p>
+                <p>- 炒锅</p>
+              </article>
+              <article class="module reveal delay-5" data-link="assets" tabindex="0">
+                <h2>材料</h2>
+                <p>- 辣椒酱</p>
+              </article>
+            </div>
+          </div>
+          <p class="caption">一项 Skill 不是一句口号，而是流程、配方、工具、材料的组合。</p>
+        </section>
+
+        <section class="scene" data-scene="2" aria-label="把人类技能迁移给 AI">
+          <div class="scene-inner scene-three">
+            <div class="transfer-head reveal delay-1">
+              <img class="chef-svg" src="./assets/chef.svg" alt="厨师" />
+              <div class="skill-title">
+                <span>技能 1</span>
+                <strong>炒菜</strong>
+              </div>
+              <img class="robot-svg" src="./assets/robot.svg" alt="AI 机器人" />
+            </div>
+            <div class="mapping">
+              <div class="mapping-column reveal delay-2">
+                <button class="map-node" type="button" data-link="flow">流程</button>
+                <button class="map-node" type="button" data-link="recipe">配方</button>
+                <button class="map-node" type="button" data-link="tools">工具</button>
+                <button class="map-node" type="button" data-link="assets">材料</button>
+              </div>
+              <div class="line-column" aria-hidden="true">
+                <span class="map-line" data-link="flow"></span>
+                <span class="map-line" data-link="recipe"></span>
+                <span class="map-line" data-link="tools"></span>
+                <span class="map-line" data-link="assets"></span>
+              </div>
+              <div class="mapping-column reveal delay-3">
+                <button class="map-node" type="button" data-link="flow">流程</button>
+                <button class="map-node" type="button" data-link="recipe">配方</button>
+                <button class="map-node" type="button" data-link="tools">工具</button>
+                <button class="map-node" type="button" data-link="assets">材料</button>
+              </div>
+            </div>
+          </div>
+          <p class="caption">教 AI 一个 Skill，就是把人会用的结构化经验，翻译成 AI 可读取、可复用的资源。</p>
+        </section>
+
+        <section class="scene" data-scene="3" aria-label="Skill 文件夹结构">
+          <div class="scene-inner scene-four">
+            <div class="left-map reveal delay-1">
+              <div class="compact-title">
+                <img class="chef-svg is-small" src="./assets/chef.svg" alt="厨师" />
+                <div class="skill-title is-compact">
+                  <span>技能 1</span>
+                  <strong>炒菜</strong>
+                </div>
+                <img class="robot-svg is-small" src="./assets/robot.svg" alt="AI 机器人" />
+              </div>
+              <div class="file-map">
+                <div class="file-row" data-link="flow"><span>流程</span><i></i><button class="open-skill-trigger" type="button">SKILL.md</button></div>
+                <div class="file-row" data-link="recipe"><span>配方</span><i></i><button type="button">references</button></div>
+                <div class="file-row" data-link="tools"><span>工具</span><i></i><button type="button">scripts</button></div>
+                <div class="file-row" data-link="assets"><span>材料</span><i></i><button type="button">assets</button></div>
+              </div>
+            </div>
+            <div class="handoff reveal delay-4" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="folder-tree reveal delay-5">
+              <div class="tree-title">
+                <span class="folder-icon"></span>
+                <strong>Skill (技能)</strong>
+              </div>
+              <div class="tree-branch open-skill-trigger" data-link="flow" tabindex="0">
+                <span class="doc-icon">Md</span>
+                <b>SKILL.md</b>
+              </div>
+              <div class="tree-branch" data-link="recipe">
+                <span class="mini-folder"></span>
+                <b>references</b>
+              </div>
+              <div class="tree-branch" data-link="tools">
+                <span class="mini-folder"></span>
+                <b>scripts</b>
+              </div>
+              <div class="tree-branch" data-link="assets">
+                <span class="mini-folder"></span>
+                <b>assets</b>
+              </div>
+            </div>
+          </div>
+          <p class="caption">最后落到文件夹：SKILL.md 写流程，references 放配方，scripts 放工具，assets 放材料。</p>
+        </section>
+
+        <section class="scene" data-scene="4" aria-label="打开 SKILL.md">
+          <div class="scene-inner scene-five">
+            <div class="skill-md-banner reveal delay-1">
+              <div class="md-side">
+                <span class="md-file-icon">Md</span>
+                <div>
+                  <p>打开核心文件</p>
+                  <strong>SKILL.md</strong>
+                </div>
+              </div>
+
+              <article class="md-window reveal delay-2" aria-label="SKILL.md 文件内容">
+                <div class="window-bar">
+                  <span></span><span></span><span></span>
+                  <b>SKILL.md</b>
+                </div>
+                <div class="md-content">
+                  <pre><code><span class="yaml">---</span>
+<span class="line"><em>1.</em> name：cooking-skill</span>
+<span class="line"><em>2.</em> description：让 AI 按流程、配方、工具和材料完成炒菜类任务。</span>
+<span class="yaml">---</span>
+
+<span class="heading"># 炒菜技能</span>
+<span class="subheading">## 任务目标</span>
+<span class="body-line">让 AI 接到"炒菜"相关任务时，先理解目标，</span>
+<span class="body-line">再按顺序读取流程、配方、工具和材料，</span>
+<span class="body-line">最后输出可执行、可复用的操作方案。</span></code></pre>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="caption">SKILL.md 是 Skill 的入口：告诉 AI 这个技能叫什么、什么时候用，以及要完成什么目标。</p>
+        </section>
+
+        <section class="scene" data-scene="5" aria-label="提示词与Skill的差异">
+          <div class="scene-inner scene-six">
+            <div class="vs-banner reveal delay-1">
+              <div class="vs-block vs-prompt">
+                <span class="vs-label">提示词</span>
+                <span class="vs-symbol">Prompt</span>
+              </div>
+              <div class="vs-divider reveal delay-2">
+                <span class="vs-neq">≠</span>
+              </div>
+              <div class="vs-block vs-skill reveal delay-3">
+                <span class="vs-label">Agent Skill</span>
+                <span class="vs-symbol">Skill</span>
+              </div>
+            </div>
+            <div class="vs-highlights reveal delay-4">
+              <div class="highlight-item">
+                <span class="highlight-badge">01</span>
+                <p class="highlight-text">提示词 ≠ Agent Skill</p>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-badge">02</span>
+                <p class="highlight-text">Skill 在工程上存在优势</p>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-badge">03</span>
+                <p class="highlight-text">比普通提示词更有用</p>
+              </div>
+            </div>
+          </div>
+          <p class="caption">提示词是"一句话"，Skill 是"一整套结构化能力"——两者有本质区别。</p>
+        </section>
+
+        <section class="scene" data-scene="6" aria-label="Skill的核心变革">
+          <div class="scene-inner scene-seven">
+            <div class="reform-banner reveal delay-1">
+              <div class="reform-title">核心变革</div>
+              <div class="reform-cards">
+                <div class="reform-card reveal delay-2">
+                  <div class="reform-icon">
+                    <span class="reform-icon-box"></span>
+                    <span class="reform-icon-lock"></span>
+                  </div>
+                  <h2 class="reform-heading">封装</h2>
+                  <p class="reform-desc">将流程、工具、材料封装为独立模块，即插即用</p>
+                </div>
+                <div class="reform-arrow reveal delay-3">
+                  <span>→</span>
+                </div>
+                <div class="reform-card reveal delay-4">
+                  <div class="reform-icon">
+                    <span class="reform-icon-globe"></span>
+                    <span class="reform-icon-share"></span>
+                  </div>
+                  <h2 class="reform-heading">开放</h2>
+                  <p class="reform-desc">Skill 可被分享、复用、组合，构建开放生态</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="caption">Skill 的核心变革：把经验封装成模块，让 AI 能力像插件一样开放共享。</p>
+        </section>
+      </main>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
